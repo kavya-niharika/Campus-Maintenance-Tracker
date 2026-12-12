@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Maintenance Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>CampusFix</h2>
+      <p class="subtitle">Maintenance Tracker</p>
+
+      <nav>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#requests">Maintenance Requests</a>
+        <a href="#new-request">New Request</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome to Campus Maintenance Tracker</p>
+        </div>
+
+        <button class="primary-btn" onclick="showRequestForm()">
+          + New Request
+        </button>
+      </header>
+
+      <!-- Statistics Cards -->
+      <section class="stats-container">
+
+        <div class="stat-card">
+          <h3>Total Requests</h3>
+          <p id="totalRequests">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Open Requests</h3>
+          <p id="openRequests">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>In Progress</h3>
+          <p id="progressRequests">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Resolved</h3>
+          <p id="resolvedRequests">0</p>
+        </div>
+
+      </section>
+
+      <!-- New Request Form -->
+      <section class="form-section" id="new-request">
+
+        <h2>Create Maintenance Request</h2>
+
+        <form id="requestForm">
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="Enter campus location" required>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" placeholder="Describe the maintenance problem" required></textarea>
+          </div>
+
+          <button type="submit" class="primary-btn">
+            Submit Request
+          </button>
+
+        </form>
+
+        <p id="formMessage"></p>
+
+      </section>
+
+      <!-- Maintenance Requests Table -->
+      <section class="table-section" id="requests">
+
+        <div class="table-header">
+          <h2>Maintenance Requests</h2>
+
+          <select id="statusFilter">
+            <option value="">All Requests</option>
+            <option value="open">Open</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Location</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="requestsTable">
+              <tr>
+                <td colspan="5">
+                  Loading requests...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
